@@ -1,1 +1,86 @@
+import ast
+from tkinter import *
+from tkinter.ttk import *
 
+file_name = 'values.txt'
+
+def save_value(input_value, filename):
+    with open(filename, 'w') as f:
+        f.write(input_value)
+
+def load_value(filename):
+    with open(filename, 'r') as f:
+        read = f.read()
+    return read
+
+try:
+    values = ast.literal_eval(load_value(file_name))
+    print('loaded values:', values)
+except:
+    print('Creating a new file...')
+    values = {}
+
+while True:
+    user_input = input('item / count / print? >>>')
+
+    if user_input == 'item':
+        values['item'] = input('What item? >>>')
+        save_value(str(values), file_name)
+        print('Current values:', values)
+    elif user_input == 'count':
+        values['count'] = input('How many? >>>')
+        save_value(str(values), file_name)
+        print('Current values:', values)
+    elif user_input == 'print':
+        print(values['count'], values['item'])
+    
+    else:
+        print('Unknown command...')
+
+def prompt_box_focus(*args):
+    prompt_box.delete('1.0', 'end')
+    prompt_box.config(fg='black')
+
+def action_prompt():
+    if user_input == 'item':
+        values['item'] = input('What item? >>>')
+        save_value(str(values), file_name)
+        print('Current values:', values)
+    elif user_input == 'count':
+        values['count'] = input('How many? >>>')
+        save_value(str(values), file_name)
+        print('Current values:', values)
+    elif user_input == 'print':
+        print(values['count'], values['item'])
+    
+    else:
+        print('Unknown command...')
+
+root = Tk()
+root.geometry("500x300")
+
+# initialize welcome label
+label = Label(root,text ="Welcome to save bot!")
+label.pack(pady = 10) 
+
+# initialize prompt box
+prompt_box = Text(root, height=5, width=50, fg='grey')
+prompt_box.pack(pady=10)
+prompt_box_placeholder = 'item / count / print?'
+prompt_box.insert('1.0', prompt_box_placeholder)
+prompt_box.bind("<Button-1>", prompt_box_focus)
+
+# initialize prompt answer button
+button_answer_prompt = Button(root, text ="Answer prompt", command = action_prompt)
+button_answer_prompt.pack(pady = 4)
+
+# initialize quit button
+buttonQuit = Button(root, text ="Quit", command = root.destroy)
+buttonQuit.pack(pady = 4)
+
+# initialize 'created by me' label
+label = Label(root, text ="Created by Maynard Denby")
+label.pack(pady = 10)
+
+# create window
+root.mainloop()
