@@ -1,1 +1,7 @@
+width = 50
+text = "hi"
+
+print("-" * width)
+print(text.center(width))
+print("-" * width)
 
